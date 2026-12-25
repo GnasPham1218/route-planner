@@ -1,103 +1,105 @@
-# Tối ưu lộ trình
+# Route planner
 
-**Tiếng Việt** | [English](README.en.md)
+**English** | [Tiếng Việt](README.vi.md)
 
-Nhập tối đa 10 địa điểm, trang tính thứ tự đi tốt nhất rồi mở Google Maps để chỉ đường. Chỉ có HTML, CSS và JavaScript. Dùng được ngay, không cần API key hay thẻ.
+Enter up to 10 places, and the page works out the best order to visit them, then opens Google Maps for directions. It is plain HTML, CSS and JavaScript, and works without an API key or a payment card.
 
-<img src="docs/desktop.jpg" alt="Lộ trình 5 địa điểm trên máy tính" width="800">
+The interface is in Vietnamese. This guide gives each label with its meaning.
 
-## Hướng dẫn sử dụng
+<img src="docs/desktop.jpg" alt="A route with 5 places on a computer" width="800">
 
-### 1. Thêm địa điểm
+## How to use it
 
-<img src="docs/search.jpg" alt="Kết quả tìm Bệnh viện Chợ Rẫy" width="280"> <img src="docs/quick-picks.jpg" alt="Vị trí hiện tại và địa điểm đã lưu hiện khi chạm vào ô tìm kiếm" width="280">
+### 1. Add places
 
-Thêm từ 2 đến 10 địa điểm bằng một trong các cách:
+<img src="docs/search.jpg" alt="Search results for a hospital" width="280"> <img src="docs/quick-picks.jpg" alt="Current location and saved places, shown when the search box is tapped" width="280">
 
-- **Tìm theo tên:** gõ tên hoặc địa chỉ rồi chọn một kết quả. Nếu chưa thấy gợi ý, bấm nút kính lúp.
-- **Địa điểm đã lưu:** chạm vào ô tìm kiếm, hoặc bấm thẻ màu ngay dưới ô đó.
-- **Ghim trên bản đồ:** nhấn giữ một điểm (máy tính: bấm chuột phải).
-- **Dán tọa độ:** ví dụ `10.7725, 106.698`, hoặc link đầy đủ của Google Maps.
-- **Vị trí hiện tại:** bấm nút định vị tròn trên bản đồ và cho phép trình duyệt xem vị trí. Vị trí này trở thành điểm xuất phát và không tự cập nhật khi bạn di chuyển; bấm lại để lấy vị trí mới. Máy tính không có GPS nên có thể lệch xa.
+Add 2 to 10 places in any of these ways:
 
-### 2. Lưu địa điểm hay đi
+- **Search by name:** type a name or address and pick a result. If no suggestions appear, press the magnifying glass.
+- **Saved places:** tap the search box, or tap a coloured chip just below it.
+- **Pin on the map:** press and hold a point (on a computer, right-click).
+- **Paste coordinates:** for example `10.7725, 106.698`, or a full Google Maps link.
+- **Current location:** press the round location button on the map and allow location access. It becomes the starting point and does not follow you as you move; press again to refresh it. Computers have no GPS, so the position can be far off.
 
-<img src="docs/save.jpg" alt="Hộp thoại đặt tên và chọn biểu tượng" width="280">
+### 2. Save places you visit often
 
-Bấm ngôi sao cạnh một địa điểm, đặt tên, chọn biểu tượng rồi bấm **Lưu**. Địa điểm đã lưu hiện thành thẻ dưới ô tìm kiếm và hiện trước trong kết quả khi bạn gõ tên, không cần gõ dấu. Muốn đổi tên hoặc biểu tượng thì bỏ lưu rồi lưu lại.
+<img src="docs/save.jpg" alt="Dialog for naming a place and choosing an icon" width="280">
 
-### 3. Chọn cách đi
+Press the star next to a place, name it, choose an icon and press **Lưu** (Save). The icons are Nhà (Home), Công ty (Work), Ăn uống (Food), Mua sắm (Shopping), Trường học (School) and Khác (Other). Saved places appear as chips below the search box and come first in search results, with or without Vietnamese accents. To change a name or icon, unsave the place and save it again.
 
-<img src="docs/places.jpg" alt="Danh sách địa điểm trước khi sắp xếp" width="280"> <img src="docs/options.jpg" alt="Phương tiện, ưu tiên, điểm xuất phát và điểm kết thúc" width="280">
+### 3. Choose how to travel
 
-Kéo bảng dưới lên để thấy các lựa chọn:
+<img src="docs/places.jpg" alt="The list of places before sorting" width="280"> <img src="docs/options.jpg" alt="Vehicle, priority, start and end options" width="280">
 
-- **Phương tiện:** Xe máy hoặc Ô tô.
-- **Ưu tiên:** Nhanh nhất (ít thời gian) hoặc Ngắn nhất (ít km).
-- **Xuất phát từ:** địa điểm đi đầu tiên.
-- **Kết thúc ở:** để trang tự chọn (**Đâu cũng được**), quay về điểm xuất phát, hoặc một địa điểm cụ thể.
+Drag the bottom panel up to see the options:
 
-### 4. Sắp xếp và bắt đầu đi
+- **Phương tiện** (Vehicle): Xe máy (Motorbike) or Ô tô (Car).
+- **Ưu tiên** (Priority): Nhanh nhất (Fastest) or Ngắn nhất (Shortest).
+- **Xuất phát từ** (Start from): the first place to visit.
+- **Kết thúc ở** (End at): let the page choose (**Đâu cũng được**, Anywhere), return to the start, or pick a place.
 
-<img src="docs/route.jpg" alt="Lộ trình đã sắp xếp, có tổng thời gian và số km" width="280">
+### 4. Sort the route and go
 
-1. Bấm **Sắp xếp lộ trình**. Các điểm được đánh số theo thứ tự đi, kèm thời gian và số km từng chặng.
-2. Bật định vị trên điện thoại rồi bấm **Bắt đầu đi**. Google Maps dẫn bạn từ chỗ đang đứng tới điểm xuất phát trước, rồi đi theo thứ tự.
-3. Bấm **Xem trước** nếu chỉ muốn xem lộ trình bắt đầu đúng từ điểm xuất phát.
+<img src="docs/route.jpg" alt="The sorted route with total time and distance" width="280">
 
-Tổng thời gian và số km tính từ điểm xuất phát, chưa gồm đoạn từ chỗ bạn đứng tới đó.
+1. Press **Sắp xếp lộ trình** (Sort route). Places are numbered in visiting order, with the time and distance of each leg.
+2. Turn on location on your phone and press **Bắt đầu đi** (Start). Google Maps takes you from where you are to the starting point first, then through the places in order.
+3. Press **Xem trước** (Preview) to only look at the route from the starting point itself.
 
-Nếu Google Maps mở trong trình duyệt điện thoại và thiếu điểm dừng, mở mục **Google Maps thiếu điểm dừng?** rồi đi theo từng chặng.
+The total time and distance are counted from the starting point. They leave out the trip from where you are to that point.
 
-### 5. Mở lại sau
+If Google Maps opens in a phone browser and some stops are missing, open **Google Maps thiếu điểm dừng?** (Stops missing in Google Maps?) and follow the route in parts.
 
-Lộ trình và địa điểm đã lưu nằm trong trình duyệt nên mở lại vẫn còn. Chúng không tự chuyển sang thiết bị khác, và mất nếu bạn xóa dữ liệu trình duyệt.
+### 5. Come back later
 
-## Khi không tìm thấy địa điểm
+The route and saved places are kept in your browser, so they are still there when you reopen the page. They do not sync to other devices, and clearing browser data removes them.
 
-Dữ liệu tìm kiếm là OpenStreetMap nên có thể thiếu số nhà hoặc cửa hàng nhỏ. Cách nhanh nhất là nhấn giữ trên bản đồ (máy tính: bấm chuột phải) để ghim điểm. Hoặc lấy tọa độ từ Google Maps rồi dán vào ô tìm kiếm:
+## If a place cannot be found
 
-- Máy tính: bấm chuột phải vào địa điểm, bấm vào dòng tọa độ để sao chép.
-- Điện thoại: nhấn giữ trên bản đồ để thả ghim, rồi sao chép tọa độ.
+Search uses OpenStreetMap data, which can lack house numbers and small shops. The quickest fix is to pin the point on the map. You can also copy coordinates from Google Maps and paste them into the search box:
 
-Cũng có thể dán link đầy đủ của địa điểm (`google.com/maps/place/...`). Link rút gọn `maps.app.goo.gl` không đọc được.
+- Computer: right-click the place, then click the coordinates to copy them.
+- Phone: press and hold the map to drop a pin, then copy the coordinates.
 
-## Kết quả tối ưu theo nghĩa nào
+Full place links (`google.com/maps/place/...`) also work. Short `maps.app.goo.gl` links cannot be read.
 
-Thuật toán (Held-Karp) luôn tìm ra thứ tự có tổng nhỏ nhất theo thời gian và khoảng cách đường bộ của OpenStreetMap. Số liệu không tính kẹt xe và có thể khác với Google Maps. "Ngắn nhất" dùng số km của tuyến được đề xuất giữa hai điểm.
+## What "best" means
 
-## Đưa lên GitHub Pages
+The algorithm (Held-Karp) always finds the order with the smallest total, based on OpenStreetMap road times and distances. The figures ignore traffic and can differ from Google Maps. "Shortest" uses the length of the suggested route between each pair of places.
 
-1. Tạo repository trên GitHub rồi đẩy cả thư mục này lên nhánh `main`.
-2. Vào **Settings > Secrets and variables > Actions > New repository secret**. Tên: `TRACKASIA_KEY`, giá trị: key của bạn. Bỏ qua bước này nếu không dùng TrackAsia.
-3. Vào **Settings > Pages > Source**, chọn **GitHub Actions**.
-4. Vào **Actions > Deploy > Run workflow**. Từ sau đó, mỗi lần đẩy code lên `main` trang tự cập nhật. Đổi secret thì chạy lại workflow.
+## Deploy to Vercel
 
-Trang có địa chỉ `https://TEN-GITHUB.github.io/TEN-REPO/`.
+1. Push this folder to a GitHub repository. It can be private.
+2. Sign in to [vercel.com](https://vercel.com) with GitHub, choose **Add New > Project** and select the repository.
+3. Under **Environment Variables**, add `TRACKASIA_KEY` with your key as the value. Skip this step if you do not use TrackAsia.
+4. Press **Deploy**. The build settings are already in `vercel.json`.
 
-## Chạy trên máy với key
+After that, every push to `main` updates the site. If you change the key, go to **Deployments** and choose **Redeploy** so the site picks it up.
 
-1. Mở file `.env` (chép từ `.env.example` nếu chưa có) và điền `TRACKASIA_KEY=key-cua-ban`.
-2. Chạy `node build.mjs` để tạo `config.js`, rồi tải lại trang.
+## Run locally with a key
 
-## TrackAsia (không bắt buộc)
+1. Open `.env` (copy it from `.env.example` if it does not exist) and set `TRACKASIA_KEY=your-key`.
+2. Run `node build.mjs` to create `config.js`, then reload the page.
 
-`.env` và `config.js` đã nằm trong `.gitignore` nên không bị đẩy lên GitHub. Tuy vậy, trang chạy hoàn toàn trong trình duyệt nên key vẫn có trong `config.js` của trang đã lên mạng, và người biết cách soi sẽ lấy được. Nếu trang quản lý key (nút **Bảo mật**) cho giới hạn tên miền, hãy điền `TEN-GITHUB.github.io`. Đừng bật tự động nạp tiền.
+## TrackAsia (optional)
 
-- Bản đồ nền: 0đ (dưới 200.000 lượt).
-- Tìm địa điểm: 15đ mỗi lượt, chỉ khi bấm **Tìm bằng TrackAsia** ở cuối danh sách kết quả.
-- Sắp xếp lộ trình không dùng TrackAsia nên không tốn tiền.
+`.env` and `config.js` are in `.gitignore`, so Git does not upload them. The page runs entirely in the browser, though, so the key is still in the published `config.js` and anyone who inspects the site can read it. If the TrackAsia key page (the **Bảo mật** button) lets you restrict domains, enter `YOUR-PROJECT.vercel.app`. Leave automatic top-up off.
 
-Giá theo bảng của TrackAsia, 12/2026.
+- Base map: free (under 200,000 tiles).
+- Place search: 15 VND per search, only when you press **Tìm bằng TrackAsia** (Search with TrackAsia) at the end of the results.
+- Sorting the route does not use TrackAsia, so it costs nothing.
 
-## Dịch vụ sử dụng
+Prices are from TrackAsia's price table, December 2026.
 
-| Việc | Dịch vụ |
+## Services used
+
+| Task | Service |
 |---|---|
-| Gợi ý khi đang gõ | Photon (komoot) |
-| Tìm khi bấm nút Tìm hoặc Enter | Nominatim, theo [quy định sử dụng](https://operations.osmfoundation.org/policies/nominatim/): tối đa 1 lượt/giây, không tự gợi ý khi gõ |
-| Thời gian, khoảng cách, đường vẽ trên bản đồ | Valhalla (FOSSGIS) |
-| Ảnh bản đồ | OpenStreetMap, hiển thị bằng Leaflet |
-| Dự phòng, hoặc các điểm cách nhau trên 100 km | OSRM, chỉ có dữ liệu ô tô |
+| Suggestions while typing | Photon (komoot) |
+| Search button or Enter | Nominatim, following its [usage policy](https://operations.osmfoundation.org/policies/nominatim/): at most 1 request per second, no suggestions while typing |
+| Times, distances and the line on the map | Valhalla (FOSSGIS) |
+| Map images | OpenStreetMap, shown with Leaflet |
+| Fallback, or places more than 100 km apart | OSRM, car data only |
 
-Đây là các máy chủ cộng đồng, phù hợp dùng cá nhân, không có cam kết luôn hoạt động. Các địa điểm bạn nhập được gửi tới các máy chủ này để tính toán.
+These are community servers, suitable for personal use, with no uptime guarantee. The places you enter are sent to them for the calculations.
