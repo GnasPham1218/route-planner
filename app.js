@@ -210,17 +210,17 @@ function decodeShape(text) {
 
 // ---------- Link Google Maps ----------
 // Dùng tọa độ để Google Maps đi đúng những điểm đã tính.
-// fromDevice: không ghi điểm đi, để Google Maps lấy vị trí của máy. App chỉ cho bấm
-// Start khi đi từ vị trí của máy; ghi sẵn điểm đi thì chỉ có Preview.
-function mapsUrl(stops, mode, fromDevice) {
-  const points = stops.map((p) => `${p.lat},${p.lon}`);
+// Không có origin thì Google Maps đi từ vị trí của máy, và app chỉ cho bấm Start khi đó.
+const MAX_TARGETS = 10; // Google Maps nhận tối đa 9 điểm dừng và 1 điểm đến
+function mapsUrl(targets, mode, origin) {
+  const points = targets.map((p) => `${p.lat},${p.lon}`);
   const params = new URLSearchParams({
     api: "1",
     destination: points.at(-1),
     travelmode: mode === "auto" ? "driving" : "two-wheeler",
   });
-  if (!fromDevice) params.set("origin", points[0]);
-  if (points.length > 2) params.set("waypoints", points.slice(1, -1).join("|"));
+  if (origin) params.set("origin", `${origin.lat},${origin.lon}`);
+  if (points.length > 1) params.set("waypoints", points.slice(0, -1).join("|"));
   return "https://www.google.com/maps/dir/?" + params;
 }
 
@@ -543,17 +543,26 @@ function render() {
 
   if (result) {
     $("carNote").hidden = !result.carData;
-    $("directions").href = mapsUrl(stops, state.mode, true);
-    $("preview").href = mapsUrl(stops, state.mode, false);
-    $("startNote").textContent = state.start === "here"
+    // Đi từ vị trí của máy: nếu điểm xuất phát là chỗ khác thì phải ghé đó trước
+    const atStart = state.start === "here";
+    const targets = atStart ? stops.slice(1) : stops;
+    $("directions").href = mapsUrl(targets.slice(0, MAX_TARGETS), state.mode);
+    $("preview").href = mapsUrl(stops.slice(1), state.mode, stops[0]);
+    $("startNote").textContent = atStart
       ? "Bật định vị trên điện thoại trước khi bấm Bắt đầu đi."
-      : `Bấm Bắt đầu đi khi bạn đang ở ${stops[0].name} và đã bật định vị.`;
-    // Mỗi chặng tối đa 5 điểm: đi, 3 điểm dừng, đến
+      : `Google Maps sẽ dẫn bạn từ chỗ đang đứng tới ${stops[0].name} trước, rồi đi theo thứ tự. Nhớ bật định vị.`;
+    // 10 địa điểm và quay về là 11 điểm: phần dư mở bằng link riêng
+    const rest = targets.slice(MAX_TARGETS);
+    $("returnLink").hidden = !rest.length;
+    if (rest.length) $("returnLink").href = mapsUrl(rest, state.mode);
+    // Trình duyệt điện thoại chỉ nhận 3 điểm dừng và 1 điểm đến mỗi lần
     const legLinks = [];
-    for (let i = 0; i < stops.length - 1; i += 4) {
-      const part = stops.slice(i, i + 5);
-      const link = el("a", "", `Chặng ${legLinks.length + 1}: từ điểm ${i + 1} đến điểm ${i + part.length}`);
-      link.href = mapsUrl(part, state.mode, true);
+    for (let i = 0; i < targets.length; i += 4) {
+      const part = targets.slice(i, i + 4);
+      const first = i + 1 + (atStart ? 1 : 0);
+      const last = first + part.length - 1;
+      const link = el("a", "", `Chặng ${legLinks.length + 1}: ` + (first === last ? `tới điểm ${first}` : `tới các điểm ${first} đến ${last}`));
+      link.href = mapsUrl(part, state.mode);
       link.target = "_blank";
       link.rel = "noopener";
       legLinks.push(link);

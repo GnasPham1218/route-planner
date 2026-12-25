@@ -211,3 +211,4 @@ dialog h2 { margin-bottom: 14px; font-size: 1.125rem; }
   #toast { left: 432px; right: auto; bottom: 24px; max-width: 420px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#returnLink { display: block; padding: 4px 0 12px; color: var(--accent); font-weight: 600; }
