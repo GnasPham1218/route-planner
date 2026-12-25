@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1e23" media="(prefers-color-scheme: dark)">
+  <title>Tối ưu lộ trình</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 26c0-9 18-5 18-15' fill='none' stroke='%231a5fd0' stroke-width='4'/><circle cx='7' cy='26' r='4' fill='%231a5fd0'/><circle cx='25' cy='8' r='5' fill='%23c2410c'/></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" class="fill"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.4 7-11.5a7 7 0 1 0-14 0c0 5.1 7 11.5 7 11.500z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.900L3.5 9.700l5.9-.800z"/></symbol>
+    <symbol id="i-star-on" viewBox="0 0 24 24"><path class="fill" d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.900L3.5 9.700l5.9-.800z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.500L19 7.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4.500l8 7V20h-5.500v-5h-5v5H4z"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V5.500h6V8M3.5 13h17"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3.500v17M4 3.500v5a3 3 0 0 0 6 0v-5M17 20.500v-17c-2.5 1.5-3.5 5-3.5 9.500H17"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5.5 8.500h13l1 12h-15zM9 11V7a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M12 5 2.5 9.5 12 14l9.5-4.500zM6.5 11.500V16c3 2.5 8 2.5 11 0v-4.500M21.5 9.500V15"/></symbol>
+  </svg>
+
+  <main id="main">
+    <div id="map" role="region" aria-label="Bản đồ lộ trình"></div>
+
+    <div id="searchBox">
+      <form id="searchForm">
+        <input id="search" type="text" role="combobox" aria-label="Tìm địa điểm để thêm" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="icon-btn" id="wipe" aria-label="Xóa chữ đã nhập" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button class="icon-btn" id="find" aria-label="Tìm"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+      </form>
+      <div id="chips" aria-label="Địa điểm đã lưu" role="group" hidden></div>
+      <p id="searchMessage" role="status"></p>
+      <ul id="suggestions" role="listbox" aria-label="Kết quả" hidden></ul>
+    </div>
+
+    <button type="button" id="locate" aria-label="Dùng vị trí hiện tại" title="Dùng vị trí hiện tại"><svg aria-hidden="true"><use href="#i-locate"/></svg></button>
+
+    <section id="sheet" aria-label="Lộ trình">
+      <div id="sheetHead">
+        <button type="button" id="handle"></button>
+        <div class="head-row">
+          <div>
+            <h1 id="title"></h1>
+            <p id="subtitle"></p>
+          </div>
+          <button type="button" class="text-btn" id="clear">Xóa hết</button>
+        </div>
+      </div>
+
+      <div id="sheetBody">
+        <p id="empty">Tìm địa điểm ở ô phía trên, hoặc nhấn giữ trên bản đồ để ghim một điểm.</p>
+
+        <div id="tripInfo" hidden>
+          <p class="hint" id="startNote"></p>
+          <p class="hint" id="carNote">Lần này được tính bằng dữ liệu ô tô vì chưa lấy được dữ liệu xe máy, thường do các điểm cách nhau hơn 100 km.</p>
+          <p class="hint" id="mapNote" role="status"></p>
+        </div>
+
+        <ol id="stops"></ol>
+
+        <section id="savedBox" aria-labelledby="savedTitle" hidden>
+          <h2 id="savedTitle">Địa điểm đã lưu</h2>
+          <ul id="saved"></ul>
+        </section>
+
+        <div id="options">
+          <div class="segments">
+            <fieldset>
+              <legend>Phương tiện</legend>
+              <label><input type="radio" name="mode" value="motor_scooter"><span>Xe máy</span></label>
+              <label><input type="radio" name="mode" value="auto"><span>Ô tô</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Ưu tiên</legend>
+              <label><input type="radio" name="metric" value="t"><span>Nhanh nhất</span></label>
+              <label><input type="radio" name="metric" value="d"><span>Ngắn nhất</span></label>
+            </fieldset>
+          </div>
+          <div class="ends">
+            <label>Xuất phát từ<select id="start"></select></label>
+            <label>Kết thúc ở<select id="end"></select></label>
+          </div>
+        </div>
+
+        <details id="legsBox" hidden>
+          <summary>Google Maps thiếu điểm dừng?</summary>
+          <p class="hint">Trình duyệt trên điện thoại chỉ nhận 3 điểm dừng giữa đường mỗi lần. Đi xong chặng nào thì mở chặng kế tiếp.</p>
+          <div id="legs"></div>
+        </details>
+
+      </div>
+
+      <div id="sheetFoot">
+        <p id="message" role="status"></p>
+        <button type="button" id="optimize" class="primary">Sắp xếp lộ trình</button>
+        <div id="go" hidden>
+          <a id="directions" class="primary" target="_blank" rel="noopener">Bắt đầu đi</a>
+          <a id="preview" class="secondary" target="_blank" rel="noopener">Xem trước</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" role="status" hidden>
+      <span id="toastText"></span>
+      <button type="button" id="toastUndo">Hoàn tác</button>
+    </div>
+  </main>
+
+  <dialog id="nameDialog" aria-labelledby="nameTitle">
+    <form method="dialog">
+      <h2 id="nameTitle"></h2>
+      <input id="nameInput" aria-labelledby="nameTitle" autocomplete="off" placeholder="Ví dụ: Nhà, Công ty" maxlength="80">
+      <fieldset id="kinds">
+        <legend>Biểu tượng</legend>
+        <label><input type="radio" name="kind" value="home"><span class="kind kind-home"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Nhà</label>
+        <label><input type="radio" name="kind" value="work"><span class="kind kind-work"><svg aria-hidden="true"><use href="#i-work"/></svg></span>Công ty</label>
+        <label><input type="radio" name="kind" value="food"><span class="kind kind-food"><svg aria-hidden="true"><use href="#i-food"/></svg></span>Ăn uống</label>
+        <label><input type="radio" name="kind" value="shop"><span class="kind kind-shop"><svg aria-hidden="true"><use href="#i-shop"/></svg></span>Mua sắm</label>
+        <label><input type="radio" name="kind" value="school"><span class="kind kind-school"><svg aria-hidden="true"><use href="#i-school"/></svg></span>Trường học</label>
+        <label><input type="radio" name="kind" value="star"><span class="kind kind-star"><svg aria-hidden="true"><use href="#i-star-on"/></svg></span>Khác</label>
+      </fieldset>
+      <div class="dialog-actions">
+        <button type="button" class="text-btn" onclick="this.closest('dialog').close()">Hủy</button>
+        <button class="primary" value="ok">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
